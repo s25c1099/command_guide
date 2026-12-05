@@ -1,0 +1,7 @@
+keyword,title,commands,description
+push,Gitの変更をGitHubに送信,git add -A; git commit -m "メッセージ"; git push,変更をステージングしてコミットしリモートリポジトリに送信する
+commit,Gitの変更を記録,git add -A; git commit -m "メッセージ",変更内容をローカルリポジトリに記録する
+clone,GitHubのリポジトリを複製,git clone リポジトリURL,リモートリポジトリをローカルに複製する
+build,ROS 2パッケージをビルド,colcon build --packages-select パッケージ名,指定したROS 2パッケージをビルドする
+run,ROS 2ノードを実行,ros2 run パッケージ名 ノード名,指定したノードを実行する
+topic,ROS 2トピックを確認,ros2 topic list,現在利用可能なトピックを一覧表示する

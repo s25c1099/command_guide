@@ -40,7 +40,7 @@
 
 CSVファイルの読み込みにはPython標準ライブラリのcsvおよびpathlibを使用します。  
 
-追加のPythonライブラリをインストール方法する必要ありません。
+追加のPythonライブラリをインストールする必要はありません。
 
 ## ビルド方法
 ROS 2ワークスペースのsrcディレクトリに移動し、リポジトリを取得します。
@@ -88,7 +88,7 @@ $ ros2 topic echo /command_results
 ```
 
 ### 3. キーワードの送信
-更に別のターミナルから検索キーワードを送信します。
+さらに別のターミナルから検索キーワードを送信します。
 ```
 $ ros2 topic pub --once /command_search std_msgs/msg/String "{data: 'push'}"
 ```
@@ -102,7 +102,7 @@ pushに一致するコマンドと説明が/command_resultsに送信されます
 
 ## テスト環境
 - Ubuntu 24.04 LTS
-- Ros 2 Jazzy
+- ROS 2 Jazzy
 - Python 3.12
   
 ## LICENSE

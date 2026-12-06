@@ -19,15 +19,23 @@
 | /command_search      | std_msgs/msg/String       | 検索キーワードを受信する     |
 | /command_results     | std_msgs/msg/String       | 検索結果を送信する          |
 
-## インストール方法
-### 1. リポジトリのダウンロード
-ROS 2ワークスペースのsrcディレクトリに移動してGitHubからリポジトリをクローンします。
+## 依存関係
+本パッケージでは、以下を使用します。
+
+* rclpy
+* std_msgs
+* ament_index_python
+
+CSVファイルの読み込みにはPython標準ライブラリのcsvおよびpathlibを使用します。  
+
+追加のPyhtonライブラリをインストール方法する必要ありません。
+
+## ビルド方法
+ROS 2ワークスペースのsrcディレクトリに移動し、リポジトリを取得します。
 ```
 $ cd ~/ros2_ws/src
 $ git clone https://github.com/s25c1099/command_guide.git
 ```
-
-### 2. 依存関係の確認
 ワークスペースのルートディレクトリに移動し、ROS 2の環境を読み込みます。
 ```
 $ cd ~/ros2_ws
@@ -35,19 +43,17 @@ $ source /opt/ros/jazzy/setup.bash
 ```
 依存関係を確認・インストールします。
 ```
-$ rosdep install -i --from-path src --rosdistro jazzy -y
+$ rosdep install -i --from-paths src --rosdistro jazzy -y
 ```
-
-### 3. ビルド
 パッケージをビルドします。
 ```
 $ colcon build --packages-select command_guide
 ```
-ビルド後、ワークスペースの環境を読み込みます。
+ビルドしたパッケージをROS 2から実行できるように、ワークスペースの環境を読み込みます。
 ```
 $ source install/setup.bash
 ```
-これでインストールは完了です。
+
 
 ## 使用方法
 ### 1. ノードの起動
@@ -78,7 +84,7 @@ pushに一致するコマンドと説明が/command_resultsに送信されます
 登録されていないキーワードを送信した場合は、一致するコマンドが無いことを示すメッセージが返されます。
 
 ## 動作環境
-* Ubuntu 24.04
+* Ubuntu 24.04 LTS
 * ROS 2 Jazzy
 * Python 3
 

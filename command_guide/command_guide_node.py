@@ -5,10 +5,29 @@
 import csv
 from pathlib import Path
 
+from ament_index_python.packages import get_package_share_directory
+
 import rclpy
 from rclpy.node import Node
 from std_msgs.msg import String
-from ament_index_python.packages import get_package_share_directory
+
+
+def search_commands(commands, keyword):
+    keyword_lower = keyword.lower()
+    results = []
+
+    for command in commands:
+        if keyword_lower in command['keyword'].lower():
+            results.append(
+                f"【{command['title']}】\n"
+                f"コマンド: {command['commands']}\n"
+                f"説明: {command['description']}"
+            )
+
+    if results:
+        return '\n\n'.join(results)
+
+    return f'「{keyword}」に一致するコマンドはありません。'
 
 
 class CommandGuideNode(Node):
@@ -41,23 +60,11 @@ class CommandGuideNode(Node):
         self.get_logger().info('Command Guide Node started.')
 
     def search_callback(self, msg):
-        keyword = msg.data.lower()
-        results = []
-
-        for command in self.commands:
-            if keyword in command['keyword'].lower():
-                results.append(
-                    f"【{command['title']}】\n"
-                    f"コマンド: {command['commands']}\n"
-                    f"説明: {command['description']}"
-                )
-
         result_msg = String()
-
-        if results:
-            result_msg.data = '\n\n'.join(results)
-        else:
-            result_msg.data = f'「{msg.data}」に一致するコマンドはありません。'
+        result_msg.data = search_commands(
+            self.commands,
+            msg.data
+        )
 
         self.publisher.publish(result_msg)
         self.get_logger().info(f'Searched: {msg.data}')

@@ -2,10 +2,10 @@
 # SPDX-FileCopyrightText: 2026 Madoka Hori
 # SPDX-License-Identifier: BSD-3-Clause
 
-from command_guide.command_guide_node import search_commands
+from command_guide.command_formatter import format_results
+from command_guide.search_manager import search_commands as find_matches
 
 
-# テスト用のコマンドデータ
 commands = [
     {
         'keyword': 'push',
@@ -20,6 +20,12 @@ commands = [
         'description': '指定したROS 2パッケージをビルドする'
     }
 ]
+
+
+def search_commands(commands, keyword):
+    """Return formatted search results for testing."""
+    results, suggestions = find_matches(commands, keyword)
+    return format_results(results, suggestions, keyword)
 
 
 def test_search_push():

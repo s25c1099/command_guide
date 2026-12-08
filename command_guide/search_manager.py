@@ -7,7 +7,6 @@ import difflib
 
 def search_commands(commands, keyword):
     """Search commands using main and related keywords."""
-
     keyword = (keyword or '').strip().casefold()
 
     if not keyword:

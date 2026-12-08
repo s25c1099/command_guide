@@ -6,6 +6,8 @@ import csv
 from pathlib import Path
 
 from ament_index_python.packages import get_package_share_directory
+from command_guide.command_formatter import format_results
+from command_guide.search_manager import search_commands as find_matches
 
 import rclpy
 from rclpy.node import Node
@@ -13,21 +15,9 @@ from std_msgs.msg import String
 
 
 def search_commands(commands, keyword):
-    keyword_lower = keyword.lower()
-    results = []
-
-    for command in commands:
-        if keyword_lower in command['keyword'].lower():
-            results.append(
-                f"【{command['title']}】\n"
-                f"コマンド: {command['commands']}\n"
-                f"説明: {command['description']}"
-            )
-
-    if results:
-        return '\n\n'.join(results)
-
-    return f'「{keyword}」に一致するコマンドはありません。'
+    """Return formatted search results for compatibility with existing tests."""
+    results, suggestions = find_matches(commands, keyword)
+    return format_results(results, suggestions, keyword)
 
 
 class CommandGuideNode(Node):
@@ -55,14 +45,22 @@ class CommandGuideNode(Node):
         )
 
         with open(csv_path, 'r', encoding='utf-8') as file:
-            self.commands = list(csv.DictReader(file, delimiter=','))
+            self.commands = list(
+                csv.DictReader(file, delimiter=',')
+            )
 
         self.get_logger().info('Command Guide Node started.')
 
     def search_callback(self, msg):
-        result_msg = String()
-        result_msg.data = search_commands(
+        results, suggestions = find_matches(
             self.commands,
+            msg.data
+        )
+
+        result_msg = String()
+        result_msg.data = format_results(
+            results,
+            suggestions,
             msg.data
         )
 

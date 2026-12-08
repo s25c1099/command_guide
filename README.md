@@ -22,7 +22,7 @@
 | clone     | GitHubのリポジトリを複製  | Git    |
 | build     | ROS 2パッケージをビルド   | ROS 2  |
 | run       | ROS 2ノードを実行        | ROS 2   |
-| topic     | ROS 2トピックを確認      |ROS 2    |
+| topic     | ROS 2トピックを確認      | ROS 2   |
 
 関連キーワードを使用して検索することもできます。  
 例えば、`アップロード`と入力すると`push`のコマンドが検索されます。  
@@ -47,7 +47,7 @@ CSVファイルには、以下の情報を登録しています。
 | keyword            | 検索用の基本キーワード   |
 | related_keywords   | 関連キーワード          |
 | title              | コマンドの名称          |
-| commands           | 実行するコマンド        |
+| commands           | 表示するコマンド        |
 | description        | コマンドの説明          |
 | example            | コマンドの使用例        |
 | category           | コマンドの分類          |
@@ -117,7 +117,7 @@ $ source /opt/ros/jazzy/setup.bash
 $ source ~/ros2_ws/install/setup.bash
 $ ros2 topic pub --once /command_search std_msgs/msg/String "{data: 'push'}"
 ```
-pushに一致するコマンドと説明が/command_resultsに送信されます。
+`push`に一致するコマンドと説明が`/command_results`に送信されます。
 登録されていないキーワードを送信した場合は、一致するコマンドが無いことを示すメッセージが返されます。
 
 ### 4. 関連キーワードによる検索
